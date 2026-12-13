@@ -2019,6 +2019,17 @@ footer p {
   transform: translateY(0);
 }
 
+.bgm-audio-frame {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  border: 0;
+  pointer-events: none;
+}
+
 .bili-player {
   position: fixed;
   right: max(22px, calc((100vw - var(--max)) / 2));
@@ -2317,16 +2328,21 @@ footer p {
   }
 
   .music-button {
-    min-width: 46px;
-    width: 46px;
+    min-width: 74px;
+    width: auto;
     height: 46px;
-    padding: 0 10px;
+    gap: 7px;
+    padding: 0 12px;
     justify-content: center;
   }
 
-  .music-label,
   .equalizer {
     display: none;
+  }
+
+  .music-label {
+    display: inline;
+    font-size: 11px;
   }
 
   .hero-grid {
@@ -3161,7 +3177,7 @@ footer p {
     <div class="top-actions">
       <button class="music-button" id="music-button" type="button" aria-pressed="false" aria-label="开启背景音乐">
         <span class="record-icon" aria-hidden="true"></span>
-        <span class="music-label">BGM</span>
+        <span class="music-label">播放</span>
         <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
       <a class="mini-cta" href="#lucky">抽圣诞礼物 <span aria-hidden="true">↗</span></a>
@@ -3705,31 +3721,14 @@ footer p {
     </div>
   </footer>
 
-  <aside class="bili-player" id="bili-player" aria-label="B 站背景音乐播放器" hidden>
-    <div class="bili-player-head">
-      <div>
-        <span>NOW PLAYING · FROM 00:40</span>
-        <strong>All I Want for Christmas Is You</strong>
-      </div>
-      <button id="close-bili" type="button" aria-label="关闭音乐播放器">×</button>
-    </div>
-    <div class="bili-frame-wrap">
-      <iframe
-        id="bili-frame"
-        title="Mariah Carey - All I Want for Christmas Is You"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
-    <div class="bili-player-foot">
-      <span>音乐来自 B 站官方播放器</span>
-      <button id="toggle-bili-video" type="button">只保留音频</button>
-      <a href="https://www.bilibili.com/video/BV146CYBjEf4?t=40&autoplay=1" target="_blank" rel="noopener noreferrer">原视频 ↗</a>
-    </div>
-  </aside>
+  <iframe
+    class="bgm-audio-frame"
+    id="bgm-frame"
+    title="圣诞背景音乐"
+    allow="autoplay"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="music-note-toast" id="music-note">点击右上角唱片，播放视频中的圣诞 BGM</div>
+  <div class="music-note-toast" id="music-note">点击右上角“播放”，开启圣诞 BGM</div>
 
   <script>
 (() => {
@@ -3901,10 +3900,8 @@ footer p {
     confetti: document.getElementById("lucky-confetti"),
     musicButton: document.getElementById("music-button"),
     musicNote: document.getElementById("music-note"),
-    biliPlayer: document.getElementById("bili-player"),
-    biliFrame: document.getElementById("bili-frame"),
-    closeBili: document.getElementById("close-bili"),
-    toggleBiliVideo: document.getElementById("toggle-bili-video"),
+    musicLabel: document.querySelector(".music-label"),
+    bgmFrame: document.getElementById("bgm-frame"),
     shareButton: document.getElementById("share-button"),
     footerShare: document.getElementById("footer-share"),
     toast: document.getElementById("toast")
@@ -3913,6 +3910,7 @@ footer p {
   let isAnimating = false;
   let toastTimer;
   let hasShownMusicHint = false;
+  let bgmPlaying = false;
 
   function safeGet(key) {
     try {
@@ -4075,26 +4073,25 @@ footer p {
     revealPrize(prize, { animateShake: true });
   }
 
-  function openBiliPlayer() {
+  function startBgm() {
     const playerUrl = "https://player.bilibili.com/player.html?bvid=BV146CYBjEf4&page=1&high_quality=1&danmaku=0&autoplay=1&t=40";
-    elements.biliPlayer.classList.remove("is-audio-mode");
-    elements.toggleBiliVideo.textContent = "只保留音频";
-    elements.biliPlayer.hidden = false;
-    if (!elements.biliFrame.getAttribute("src")) {
-      elements.biliFrame.src = playerUrl;
-    }
+    elements.bgmFrame.src = `${playerUrl}&_=${Date.now()}`;
+    bgmPlaying = true;
     elements.musicButton.classList.add("is-playing");
     elements.musicButton.setAttribute("aria-pressed", "true");
-    elements.musicButton.setAttribute("aria-label", "关闭 B 站音乐播放器");
-    showToast("BGM 已打开 · 若无声请点播放键", "music");
+    elements.musicButton.setAttribute("aria-label", "暂停背景音乐");
+    elements.musicLabel.textContent = "暂停";
+    showToast("圣诞 BGM 播放中", "music");
   }
 
-  function closeBiliPlayer() {
-    elements.biliPlayer.hidden = true;
-    elements.biliFrame.src = "";
+  function pauseBgm() {
+    elements.bgmFrame.src = "about:blank";
+    bgmPlaying = false;
     elements.musicButton.classList.remove("is-playing");
     elements.musicButton.setAttribute("aria-pressed", "false");
-    elements.musicButton.setAttribute("aria-label", "开启背景音乐");
+    elements.musicButton.setAttribute("aria-label", "开始背景音乐");
+    elements.musicLabel.textContent = "播放";
+    showToast("BGM 已暂停");
   }
 
   function setupShare() {
@@ -4152,16 +4149,11 @@ footer p {
 
   elements.drawButton.addEventListener("click", handleDraw);
   elements.musicButton.addEventListener("click", () => {
-    if (elements.biliPlayer.hidden) {
-      openBiliPlayer();
+    if (bgmPlaying) {
+      pauseBgm();
     } else {
-      closeBiliPlayer();
+      startBgm();
     }
-  });
-  elements.closeBili.addEventListener("click", closeBiliPlayer);
-  elements.toggleBiliVideo.addEventListener("click", () => {
-    const isAudioMode = elements.biliPlayer.classList.toggle("is-audio-mode");
-    elements.toggleBiliVideo.textContent = isAudioMode ? "展开视频" : "只保留音频";
   });
   window.addEventListener("pointerdown", () => {
     if (hasShownMusicHint) return;
@@ -4186,7 +4178,7 @@ footer p {
   }
 
   if (params.get("music") === "open") {
-    window.setTimeout(openBiliPlayer, 300);
+    window.setTimeout(startBgm, 300);
   }
 
 })();
@@ -4194,4 +4186,5 @@ footer p {
 </script>
 </body>
 </html>
+
 
