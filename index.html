@@ -3705,7 +3705,7 @@ footer p {
     </div>
   </footer>
 
-  <aside class="bili-player is-audio-mode" id="bili-player" aria-label="B 站背景音乐播放器" hidden>
+  <aside class="bili-player" id="bili-player" aria-label="B 站背景音乐播放器" hidden>
     <div class="bili-player-head">
       <div>
         <span>NOW PLAYING · FROM 00:40</span>
@@ -3724,7 +3724,7 @@ footer p {
     </div>
     <div class="bili-player-foot">
       <span>音乐来自 B 站官方播放器</span>
-      <button id="toggle-bili-video" type="button">展开视频</button>
+      <button id="toggle-bili-video" type="button">只保留音频</button>
       <a href="https://www.bilibili.com/video/BV146CYBjEf4?t=40&autoplay=1" target="_blank" rel="noopener noreferrer">原视频 ↗</a>
     </div>
   </aside>
@@ -4077,6 +4077,8 @@ footer p {
 
   function openBiliPlayer() {
     const playerUrl = "https://player.bilibili.com/player.html?bvid=BV146CYBjEf4&page=1&high_quality=1&danmaku=0&autoplay=1&t=40";
+    elements.biliPlayer.classList.remove("is-audio-mode");
+    elements.toggleBiliVideo.textContent = "只保留音频";
     elements.biliPlayer.hidden = false;
     if (!elements.biliFrame.getAttribute("src")) {
       elements.biliFrame.src = playerUrl;
@@ -4084,7 +4086,7 @@ footer p {
     elements.musicButton.classList.add("is-playing");
     elements.musicButton.setAttribute("aria-pressed", "true");
     elements.musicButton.setAttribute("aria-label", "关闭 B 站音乐播放器");
-    showToast("BGM 已打开 · 从 00:40 开始", "music");
+    showToast("BGM 已打开 · 若无声请点播放键", "music");
   }
 
   function closeBiliPlayer() {
@@ -4159,7 +4161,7 @@ footer p {
   elements.closeBili.addEventListener("click", closeBiliPlayer);
   elements.toggleBiliVideo.addEventListener("click", () => {
     const isAudioMode = elements.biliPlayer.classList.toggle("is-audio-mode");
-    elements.toggleBiliVideo.textContent = isAudioMode ? "展开视频" : "收起视频";
+    elements.toggleBiliVideo.textContent = isAudioMode ? "展开视频" : "只保留音频";
   });
   window.addEventListener("pointerdown", () => {
     if (hasShownMusicHint) return;
@@ -4181,6 +4183,10 @@ footer p {
 
   if (autoAnimate) {
     window.setTimeout(handleDraw, 650);
+  }
+
+  if (params.get("music") === "open") {
+    window.setTimeout(openBiliPlayer, 300);
   }
 
 })();
