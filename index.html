@@ -1,0 +1,4191 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a14">
+  <meta name="description" content="圣诞倒计时已经开启，拆一份随机圣诞礼物，看看今天会掉落什么好运。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="圣诞倒计时｜拆一份好运">
+  <meta property="og:description" content="距离圣诞节还有多久？提前拆一份随机礼物：红包、奶茶、咖啡或专属点歌。">
+  <meta property="og:image" content="./og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <title>圣诞倒计时｜拆一份好运</title>
+  <style>
+:root {
+  --ink: #06110d;
+  --ink-soft: #0b2119;
+  --pine: #0d382a;
+  --pine-light: #1b6048;
+  --paper: #f5ecd7;
+  --paper-muted: #d8d2bd;
+  --gold: #f0c65a;
+  --gold-light: #ffe9a5;
+  --red: #e35f49;
+  --mint: #a9e7cf;
+  --line: rgba(243, 233, 205, 0.18);
+  --line-strong: rgba(243, 233, 205, 0.34);
+  --display: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --serif: "Iowan Old Style", "Baskerville", "Times New Roman", "Songti SC", serif;
+  --max: 1240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 72% 5%, rgba(31, 103, 76, 0.26), transparent 34rem),
+    radial-gradient(circle at 12% 42%, rgba(179, 66, 47, 0.12), transparent 28rem),
+    linear-gradient(180deg, #071913 0%, #06110d 42%, #08130f 100%);
+  font-family: var(--display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  content: "";
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  color: var(--ink);
+  background: var(--paper);
+  transform: translateY(-180%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.ambient,
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ambient {
+  z-index: -2;
+  overflow: hidden;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+}
+
+.aurora-one {
+  top: 12%;
+  right: -12rem;
+  width: 34rem;
+  height: 34rem;
+  background: #39a37b;
+}
+
+.aurora-two {
+  top: 56%;
+  left: -20rem;
+  width: 38rem;
+  height: 38rem;
+  background: #b44834;
+  opacity: 0.1;
+}
+
+.snowfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -5vh;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(246, 242, 219, var(--alpha));
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0);
+  }
+  45% {
+    transform: translate3d(var(--sway), 45vh, 0) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway) * -0.65), 108vh, 0) rotate(260deg);
+  }
+}
+
+.topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(calc(100% - 56px), var(--max));
+  height: 94px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  width: 23px;
+  height: 20px;
+}
+
+.brand-mark span {
+  width: 4px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+
+.brand-mark span:nth-child(1) {
+  height: 9px;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 18px;
+}
+
+.brand-mark span:nth-child(3) {
+  height: 13px;
+}
+
+.brand-copy {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.brand-copy b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.music-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 112px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 100px;
+  cursor: pointer;
+  background: rgba(7, 22, 17, 0.58);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.music-button:hover {
+  border-color: var(--gold);
+  background: rgba(20, 49, 39, 0.72);
+}
+
+.record-icon {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--gold) 0 3px, transparent 3.5px),
+    repeating-radial-gradient(circle, #23322d 0 2px, #0b1310 2.5px 4px);
+  border: 1px solid #697b73;
+}
+
+.music-button.is-playing .record-icon {
+  animation: spin 2.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.equalizer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 11px;
+  height: 13px;
+}
+
+.equalizer i {
+  width: 2px;
+  height: 4px;
+  background: var(--gold);
+  transform-origin: bottom;
+}
+
+.music-button.is-playing .equalizer i {
+  animation: equalize 0.72s ease-in-out infinite alternate;
+}
+
+.music-button.is-playing .equalizer i:nth-child(2) {
+  animation-delay: -0.42s;
+}
+
+.music-button.is-playing .equalizer i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+
+@keyframes equalize {
+  from {
+    height: 3px;
+  }
+  to {
+    height: 13px;
+  }
+}
+
+.mini-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  color: var(--ink);
+  border-radius: 100px;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mini-cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  position: relative;
+  width: min(calc(100% - 56px), var(--max));
+  margin: 0 auto;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(450px, 1.1fr);
+  align-items: center;
+  min-height: 760px;
+  padding: 46px 0 40px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  padding: 50px 0 40px 5%;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 26px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.7;
+}
+
+.eyebrow-line {
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+
+.hero h1 {
+  max-width: 620px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(64px, 7.1vw, 108px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.97;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: 12px;
+  color: var(--gold-light);
+  font-size: 0.58em;
+  font-style: italic;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.hero-intro {
+  max-width: 430px;
+  margin: 32px 0 0;
+  color: var(--paper-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-intro b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.primary-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  min-width: 240px;
+  height: 58px;
+  padding: 0 9px 0 24px;
+  overflow: hidden;
+  color: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--gold);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 14px 40px rgba(219, 167, 51, 0.15);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.primary-button:hover {
+  color: var(--paper);
+  background: var(--red);
+  transform: translateY(-2px);
+}
+
+.button-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  color: var(--paper);
+  border-radius: 3px;
+  background: var(--ink);
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.primary-button:hover .button-arrow {
+  transform: rotate(45deg);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: var(--paper-muted);
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  cursor: pointer;
+  background: transparent;
+  font-size: 12px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.text-button:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.micro-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #9daea5;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(169, 231, 207, 0.09);
+}
+
+.tree-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+  justify-self: end;
+}
+
+.tree-stage::before {
+  position: absolute;
+  inset: 5% 2% 2%;
+  z-index: -1;
+  content: "";
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(48, 153, 112, 0.18), rgba(8, 23, 17, 0) 66%);
+  filter: blur(6px);
+}
+
+.tree-svg {
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 38px 46px rgba(0, 0, 0, 0.22));
+}
+
+.tree-svg .tree-lights circle:nth-child(3n + 1) {
+  animation: tree-twinkle 2.8s ease-in-out infinite;
+}
+
+.tree-svg .tree-lights circle:nth-child(3n + 2) {
+  animation: tree-twinkle 3.4s ease-in-out -1.2s infinite;
+}
+
+.tree-svg .tree-lights circle:nth-child(3n) {
+  animation: tree-twinkle 4s ease-in-out -2.1s infinite;
+}
+
+@keyframes tree-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tree-svg .star {
+  animation: star-glow 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes star-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96) rotate(-2deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+
+.tree-svg .hanging-ornaments > g {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ornament-sway 5s ease-in-out infinite;
+}
+
+.tree-svg .hanging-ornaments > g:nth-child(2n) {
+  animation-delay: -1.5s;
+  animation-duration: 6.5s;
+}
+
+.tree-svg .hanging-ornaments > g:nth-child(3n) {
+  animation-delay: -3s;
+  animation-duration: 5.8s;
+}
+
+@keyframes ornament-sway {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+  50% {
+    rotate: 2deg;
+  }
+}
+
+.music-note {
+  animation: float-note 6s ease-in-out infinite;
+}
+
+.note-b {
+  animation-delay: -2.7s;
+}
+
+@keyframes float-note {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) rotate(5deg);
+    opacity: 0.9;
+  }
+}
+
+.floating-note {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  color: var(--ink);
+  border: 1px solid rgba(4, 17, 13, 0.5);
+  background: var(--paper);
+  box-shadow: 6px 7px 0 rgba(4, 17, 13, 0.8);
+  font-family: var(--serif);
+  transform: rotate(-5deg);
+}
+
+.floating-note span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.floating-note b {
+  margin-top: 2px;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.note-one {
+  top: 17%;
+  left: 3%;
+}
+
+.note-two {
+  right: 2%;
+  bottom: 24%;
+  color: var(--paper);
+  background: var(--red);
+  transform: rotate(7deg);
+}
+
+.tree-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: -28px;
+  color: #92a79d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.tree-caption-star {
+  color: var(--gold);
+}
+
+.countdown-bar {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 158px;
+  padding: 26px 36px;
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(90deg, rgba(20, 63, 48, 0.75), rgba(7, 20, 15, 0.85)),
+    repeating-linear-gradient(90deg, transparent 0 80px, rgba(255, 255, 255, 0.02) 80px 81px);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.countdown-bar::before,
+.countdown-bar::after {
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  content: "";
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.countdown-bar::before {
+  left: 30px;
+}
+
+.countdown-bar::after {
+  right: 30px;
+}
+
+.countdown-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.countdown-kicker {
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.countdown-title strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 21px;
+}
+
+.countdown > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.countdown b {
+  min-width: 74px;
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.countdown span {
+  color: #8fa49a;
+  font-size: 11px;
+}
+
+.countdown i {
+  color: #6f877d;
+  font-family: var(--serif);
+  font-size: 36px;
+  font-style: normal;
+}
+
+.countdown-date {
+  justify-self: end;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  text-align: right;
+}
+
+.countdown-date span {
+  display: block;
+  margin-top: 2px;
+  color: #8fa49a;
+  font-family: var(--display);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+
+.blessing-section {
+  width: min(calc(100% - 56px), var(--max));
+  margin: 0 auto;
+  padding: 150px 0 140px;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 10%;
+  margin-bottom: 62px;
+}
+
+.section-heading h2,
+.draw-intro h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(46px, 5.2vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.section-heading h2 em,
+.draw-intro h2 em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.section-heading .eyebrow,
+.draw-intro .eyebrow {
+  margin-bottom: 18px;
+}
+
+.section-copy {
+  max-width: 410px;
+  margin: 0 0 8px;
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.blessing-layout {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: 22px;
+}
+
+.form-panel,
+.wall-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  background: rgba(11, 33, 25, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.form-panel {
+  padding: 26px 34px 34px;
+}
+
+.form-panel::before {
+  position: absolute;
+  top: -1px;
+  right: 32px;
+  left: 32px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.7;
+}
+
+.panel-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  color: #91a79c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.live-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+  letter-spacing: 0.04em;
+}
+
+.live-pill i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 7px var(--mint);
+}
+
+#blessing-form {
+  padding-top: 26px;
+}
+
+.field-label {
+  display: block;
+  margin: 18px 0 9px;
+  color: #c9d4cc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.field-label:first-child {
+  margin-top: 0;
+}
+
+.input-wrap,
+.textarea-wrap {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: rgba(3, 13, 9, 0.35);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.input-wrap:focus-within,
+.textarea-wrap:focus-within {
+  border-color: var(--gold);
+  background: rgba(3, 13, 9, 0.6);
+}
+
+.field-index {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  z-index: 1;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 10px;
+  font-style: italic;
+}
+
+.input-wrap input,
+.textarea-wrap textarea {
+  display: block;
+  width: 100%;
+  color: var(--paper);
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+.input-wrap input {
+  height: 52px;
+  padding: 0 18px 0 48px;
+}
+
+.textarea-wrap textarea {
+  min-height: 132px;
+  padding: 17px 18px 28px 48px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #667a70;
+}
+
+.char-count {
+  position: absolute;
+  right: 13px;
+  bottom: 10px;
+  color: #657a70;
+  font-size: 9px;
+}
+
+.char-count b {
+  color: #91a79c;
+  font-weight: 500;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 19px 0 22px;
+  color: #8fa49a;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.consent input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.checkmark {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin-top: 0;
+  border: 1px solid #64796f;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.consent input:checked + .checkmark {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.consent input:checked + .checkmark::after {
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  content: "";
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.consent input:focus-visible + .checkmark {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 56px;
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+  transform: none;
+}
+
+.form-status {
+  min-height: 18px;
+  margin: 11px 0 0;
+  color: var(--red);
+  font-size: 10px;
+  text-align: center;
+}
+
+.form-status.is-success {
+  color: var(--mint);
+}
+
+.ticket-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 116px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 97% 38%, 100% 42%, 100% 100%, 0 100%, 0 58%, 3% 54%, 0 50%);
+}
+
+.ticket-card::after {
+  position: absolute;
+  top: 0;
+  right: 31%;
+  width: 1px;
+  height: 100%;
+  content: "";
+  border-left: 1px dashed rgba(6, 17, 13, 0.25);
+}
+
+.ticket-card > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.ticket-card span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.ticket-card strong {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 33px;
+  font-weight: 600;
+}
+
+.ticket-card p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.85;
+}
+
+.ticket-punch {
+  display: none !important;
+}
+
+.wall-panel {
+  min-height: 610px;
+  padding: 26px 0 0;
+}
+
+.wall-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 0 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wall-label {
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.wall-toolbar h3 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.wall-count {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.wall-count b {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.wall-count span {
+  color: #788d82;
+  font-size: 9px;
+}
+
+.wall-feed {
+  max-height: 540px;
+  padding: 8px 28px 4px;
+  overflow-y: auto;
+  scrollbar-color: #416352 transparent;
+  scrollbar-width: thin;
+}
+
+.wish-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 14px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  animation: card-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wish-number {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 38px;
+  height: 38px;
+  color: var(--gold);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.wish-main h4 {
+  margin: 0 0 7px;
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wish-main h4 span {
+  margin-left: 7px;
+  color: #6f857a;
+  font-size: 8px;
+  font-weight: 400;
+}
+
+.wish-main p {
+  margin: 0;
+  color: #b3c0b8;
+  font-size: 12px;
+  line-height: 1.72;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.wish-time {
+  align-self: start;
+  color: #63796e;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.wish-demo {
+  color: #8f9d96;
+}
+
+.wish-demo::after {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  padding: 2px 5px;
+  content: "示例";
+  color: #789084;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 7px;
+}
+
+.wall-loading,
+.wall-empty {
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  color: #7d9388;
+  font-size: 11px;
+  text-align: center;
+}
+
+.wall-loading span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 3px 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: loading-ornament 1s ease-in-out infinite alternate;
+}
+
+.wall-loading span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.wall-loading span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loading-ornament {
+  to {
+    transform: translateY(-5px);
+    opacity: 0.4;
+  }
+}
+
+.wall-empty {
+  align-content: center;
+  gap: 10px;
+  line-height: 1.8;
+}
+
+.wall-empty strong {
+  display: block;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.load-more {
+  display: block;
+  margin: 12px auto 17px;
+  padding: 9px 16px;
+  color: #91a79b;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  background: transparent;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.draw-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(520px, 1.12fr);
+  gap: 7%;
+  align-items: center;
+  min-height: 850px;
+  padding: 120px max(28px, calc((100vw - var(--max)) / 2));
+  overflow: hidden;
+  background:
+    linear-gradient(100deg, rgba(4, 14, 10, 0.9), rgba(15, 52, 38, 0.9)),
+    repeating-linear-gradient(-35deg, transparent 0 44px, rgba(255, 255, 255, 0.03) 45px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.draw-section::before {
+  position: absolute;
+  top: -16%;
+  right: -12%;
+  width: 750px;
+  height: 750px;
+  content: "";
+  border: 1px solid rgba(240, 198, 90, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 80px rgba(240, 198, 90, 0.025),
+    0 0 0 160px rgba(240, 198, 90, 0.018);
+}
+
+.draw-intro {
+  position: relative;
+  z-index: 2;
+}
+
+.draw-intro > p:not(.eyebrow) {
+  max-width: 460px;
+  margin: 28px 0 32px;
+  color: #b6c4bc;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.prize-list {
+  display: grid;
+  gap: 1px;
+  max-width: 450px;
+  background: var(--line);
+}
+
+.prize-list > div {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 15px;
+  background: rgba(5, 18, 13, 0.62);
+}
+
+.prize-list span {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.prize-list strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.prize-list b {
+  color: #8da299;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.draw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 23px;
+  color: #81978c;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.draw-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.draw-meta .status-dot {
+  width: 4px;
+  height: 4px;
+}
+
+.draw-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 610px;
+}
+
+.stage-sparkles {
+  position: absolute;
+  inset: 2% 0;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.stage-sparkles i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 16px var(--gold);
+  animation: stage-twinkle 3s ease-in-out infinite;
+}
+
+.stage-sparkles i:nth-child(1) {
+  top: 13%;
+  left: 17%;
+}
+
+.stage-sparkles i:nth-child(2) {
+  top: 8%;
+  right: 22%;
+  animation-delay: -1s;
+}
+
+.stage-sparkles i:nth-child(3) {
+  top: 34%;
+  left: 5%;
+  animation-delay: -2s;
+}
+
+.stage-sparkles i:nth-child(4) {
+  top: 40%;
+  right: 4%;
+  animation-delay: -0.5s;
+}
+
+.stage-sparkles i:nth-child(5) {
+  top: 62%;
+  left: 12%;
+  animation-delay: -1.4s;
+}
+
+.stage-sparkles i:nth-child(6) {
+  top: 70%;
+  right: 15%;
+  animation-delay: -2.5s;
+}
+
+@keyframes stage-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.box-scene {
+  position: relative;
+  width: 490px;
+  height: 385px;
+  margin: 20px auto 14px;
+  perspective: 900px;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.32));
+}
+
+.box-front {
+  position: absolute;
+  right: 68px;
+  bottom: 35px;
+  left: 68px;
+  z-index: 4;
+  height: 225px;
+  padding: 32px 30px 18px;
+  color: #21160e;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.08), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(82, 42, 20, 0.06) 0 1px, transparent 1px 7px),
+    #b97645;
+  border: 2px solid #633b24;
+  box-shadow: inset 0 9px 18px rgba(62, 30, 12, 0.18);
+}
+
+.box-front::after {
+  position: absolute;
+  top: 50%;
+  right: 26px;
+  left: 26px;
+  height: 1px;
+  content: "";
+  background: rgba(56, 30, 15, 0.42);
+}
+
+.box-side {
+  position: absolute;
+  right: 28px;
+  bottom: 50px;
+  z-index: 3;
+  width: 54px;
+  height: 210px;
+  background: linear-gradient(90deg, #8b5131, #a8693e);
+  border: 2px solid #623a23;
+  transform: skewY(-12deg);
+}
+
+.box-interior {
+  position: absolute;
+  top: 91px;
+  right: 65px;
+  left: 65px;
+  z-index: 2;
+  height: 72px;
+  background: #2b1710;
+  border: 2px solid #623a23;
+  box-shadow: inset 0 14px 20px #110906;
+}
+
+.box-lid {
+  position: absolute;
+  top: 84px;
+  right: 43px;
+  left: 43px;
+  z-index: 8;
+  height: 50px;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.12), transparent 42%),
+    #bb7747;
+  border: 2px solid #633b24;
+  transform-origin: 90% 100%;
+  transition: transform 0.72s cubic-bezier(0.26, 0.7, 0.18, 1);
+}
+
+.box-lid::before {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(50% - 18px);
+  width: 36px;
+  content: "";
+  background: #e0b355;
+  border-right: 1px solid #8f6930;
+  border-left: 1px solid #8f6930;
+}
+
+.box-tape {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  z-index: 2;
+  color: var(--ink);
+  font-size: 28px;
+  transform: translateX(-50%);
+}
+
+.box-label-top {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 3;
+  padding: 7px 13px;
+  color: #f3e8cc;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #be4e3d;
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 0.9;
+  text-align: center;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.box-stamp {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  margin: 4px auto 0;
+  color: #5e321e;
+  border: 3px double #704027;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  opacity: 0.9;
+}
+
+.box-stamp span {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.box-stamp b {
+  margin-top: -14px;
+  font-family: var(--serif);
+  font-size: 24px;
+}
+
+.box-front > p {
+  position: absolute;
+  right: 26px;
+  bottom: 20px;
+  margin: 0;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.box-front small {
+  position: absolute;
+  bottom: 7px;
+  left: 28px;
+  font-size: 5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.box-scene.is-open .box-lid {
+  transform: translate(48px, -82px) rotate(29deg);
+}
+
+.friend-avatars {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.friend-avatar {
+  position: absolute;
+  top: 174px;
+  left: calc(50% + var(--avatar-x, 0px));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 112px;
+  opacity: 0;
+  transform: translate(-50%, 84px) scale(0.25);
+}
+
+.friend-avatar-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  color: var(--ink);
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.66), transparent 28%),
+    var(--avatar-color, var(--gold));
+  box-shadow:
+    0 0 0 4px rgba(6, 17, 13, 0.7),
+    0 14px 26px rgba(0, 0, 0, 0.32);
+}
+
+.friend-avatar-face span {
+  font-family: var(--serif);
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.friend-avatar-face i {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--ink);
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.friend-avatar strong {
+  max-width: 110px;
+  margin-top: 9px;
+  padding: 4px 9px;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-avatar small {
+  max-width: 110px;
+  margin-top: 3px;
+  padding: 3px 7px;
+  overflow: hidden;
+  color: var(--gold-light);
+  border: 1px solid rgba(240, 198, 90, 0.38);
+  background: rgba(6, 17, 13, 0.92);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.box-scene.is-open .friend-avatar {
+  animation: avatar-rise 1.05s cubic-bezier(0.16, 0.78, 0.22, 1) var(--avatar-delay) forwards;
+}
+
+@keyframes avatar-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 92px) scale(0.2) rotate(0);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(-50%, calc(var(--avatar-y) - 18px)) scale(1.08) rotate(var(--avatar-rotate));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, var(--avatar-y)) scale(1) rotate(var(--avatar-rotate));
+  }
+}
+
+.lotto-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  width: 7px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--confetti-color);
+  opacity: 0;
+}
+
+.box-scene.is-open + .open-button .open-button-icon {
+  animation: spin 1.8s linear infinite;
+}
+
+.open-button {
+  position: relative;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 242px;
+  height: 50px;
+  margin-top: 3px;
+  padding: 0 24px;
+  color: var(--ink);
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.open-button:hover:not(:disabled) {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.open-button:disabled {
+  color: #a0ada5;
+  cursor: not-allowed;
+  background: rgba(217, 227, 220, 0.08);
+  box-shadow: none;
+}
+
+.open-button.is-ready:not(:disabled) {
+  animation: button-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes button-breathe {
+  50% {
+    box-shadow: 0 12px 42px rgba(240, 198, 90, 0.36);
+  }
+}
+
+.draw-stage-note {
+  margin: 11px 0 0;
+  color: #6f867b;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.winners-panel {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 30;
+  width: min(430px, 92%);
+  padding: 28px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.48);
+  transform: translate(-50%, -50%) rotate(-1deg);
+  animation: winner-in 0.55s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+
+@keyframes winner-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%) rotate(2deg) scale(0.9);
+  }
+}
+
+.winner-heading {
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(7, 22, 16, 0.2);
+  text-align: center;
+}
+
+.winner-heading span {
+  color: #a44c36;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.winner-heading h3 {
+  margin: 5px 0 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.winner-list {
+  display: grid;
+  gap: 1px;
+  margin: 14px 0;
+  background: rgba(7, 22, 16, 0.13);
+}
+
+.winner-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 47px;
+  padding: 0 12px;
+  background: #f7eed9;
+}
+
+.winner-row span {
+  color: #9a4a37;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.winner-row strong {
+  font-size: 12px;
+}
+
+.winner-row b {
+  color: #5d6b63;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.winners-panel > p {
+  margin: 0;
+  color: #66726b;
+  font-size: 9px;
+  text-align: center;
+}
+
+footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 22px;
+  width: min(calc(100% - 56px), var(--max));
+  min-height: 190px;
+  margin: 0 auto;
+}
+
+.footer-record {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #263b33 0 3px, #07130e 4px 6px);
+  border: 1px solid #3b554a;
+}
+
+.footer-record span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+footer strong {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+footer p {
+  margin: 4px 0 0;
+  color: #71877c;
+  font-size: 10px;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.footer-actions button {
+  padding: 0;
+  color: #93a79d;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  font-size: 10px;
+}
+
+.footer-actions a {
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.toast {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 100;
+  max-width: min(92vw, 540px);
+  padding: 16px 24px;
+  color: var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.3);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.toast-music {
+  padding: 21px 34px;
+  color: var(--ink);
+  border: 2px solid rgba(255, 255, 255, 0.68);
+  background: var(--gold-light);
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.38),
+    0 0 0 7px rgba(240, 198, 90, 0.12);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.music-note-toast {
+  position: fixed;
+  top: 106px;
+  right: max(24px, calc((100vw - var(--max)) / 2));
+  z-index: 31;
+  max-width: 310px;
+  padding: 12px 16px;
+  color: #aab9b1;
+  border: 1px solid var(--line);
+  background: rgba(5, 17, 12, 0.76);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.music-note-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bili-player {
+  position: fixed;
+  right: max(22px, calc((100vw - var(--max)) / 2));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 90;
+  width: min(286px, calc(100vw - 32px));
+  padding: 10px;
+  color: var(--paper);
+  border: 1px solid rgba(240, 198, 90, 0.36);
+  background:
+    linear-gradient(145deg, rgba(20, 56, 43, 0.98), rgba(5, 18, 13, 0.99));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(18px);
+  animation: player-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes player-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.bili-player-head,
+.bili-player-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bili-player-head {
+  padding: 0 2px 11px;
+}
+
+.bili-player-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.bili-player-head span {
+  color: var(--gold);
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.bili-player-head strong {
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bili-player-head button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  color: #c6d2cb;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.bili-frame-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #020705;
+  transition: opacity 0.2s ease;
+}
+
+.bili-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bili-player-foot {
+  padding: 10px 2px 0;
+  color: #81958a;
+  font-size: 7px;
+}
+
+.bili-player-foot button,
+.bili-player-foot a {
+  color: var(--gold-light);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bili-player.is-audio-mode .bili-frame-wrap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.bili-player.is-audio-mode .bili-player-foot {
+  padding-top: 3px;
+  border-top: 1px solid var(--line);
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1050px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1.05fr);
+    min-height: 680px;
+  }
+
+  .hero-copy {
+    padding-left: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 7.5vw, 82px);
+  }
+
+  .countdown-bar {
+    grid-template-columns: 0.8fr auto 0.8fr;
+  }
+
+  .blessing-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-panel {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .draw-section {
+    grid-template-columns: minmax(0, 0.8fr) minmax(460px, 1.2fr);
+  }
+
+  .box-scene {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  .hero,
+  .blessing-section,
+  footer {
+    width: min(calc(100% - 36px), 660px);
+  }
+
+  .topbar {
+    height: 78px;
+  }
+
+  .mini-cta {
+    display: none;
+  }
+
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 40px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding: 34px 0 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(56px, 14vw, 85px);
+  }
+
+  .hero h1 span {
+    font-size: 0.53em;
+  }
+
+  .hero-intro {
+    max-width: 500px;
+  }
+
+  .tree-stage {
+    width: min(105%, 650px);
+    max-width: none;
+    margin: 0 auto -20px;
+    align-self: center;
+  }
+
+  .floating-note {
+    display: none;
+  }
+
+  .countdown-bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .countdown {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+  }
+
+  .countdown-date {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .blessing-section {
+    padding-top: 105px;
+  }
+
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .section-copy {
+    max-width: 510px;
+  }
+
+  .blessing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .wall-panel {
+    min-height: 520px;
+  }
+
+  .wall-feed {
+    max-height: 440px;
+  }
+
+  .draw-section {
+    display: flex;
+    flex-direction: column;
+    gap: 54px;
+    padding: 100px 20px;
+  }
+
+  .draw-intro {
+    width: min(100%, 620px);
+  }
+
+  .prize-list {
+    max-width: none;
+  }
+
+  .draw-stage {
+    width: 100%;
+    min-height: 570px;
+  }
+
+  .box-scene {
+    width: 480px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  body::before {
+    opacity: 0.15;
+  }
+
+  .brand-copy {
+    font-size: 10px;
+  }
+
+  .music-button {
+    min-width: 46px;
+    width: 46px;
+    height: 46px;
+    padding: 0 10px;
+    justify-content: center;
+  }
+
+  .music-label,
+  .equalizer {
+    display: none;
+  }
+
+  .hero-grid {
+    padding-top: 24px;
+  }
+
+  .hero-copy {
+    padding-top: 25px;
+  }
+
+  .eyebrow {
+    margin-bottom: 20px;
+    font-size: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(51px, 16vw, 74px);
+    line-height: 1.02;
+  }
+
+  .hero h1 span {
+    margin-top: 7px;
+    white-space: normal;
+  }
+
+  .hero-intro {
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 28px;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .text-button {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .tree-stage {
+    width: calc(100% + 22px);
+    margin-top: 20px;
+  }
+
+  .countdown-bar {
+    margin-top: 0;
+    padding: 20px 12px;
+  }
+
+  .countdown {
+    gap: 2px;
+  }
+
+  .countdown b {
+    min-width: 47px;
+    font-size: 42px;
+  }
+
+  .countdown i {
+    font-size: 18px;
+  }
+
+  .countdown-title strong {
+    font-size: 17px;
+  }
+
+  .countdown-date {
+    font-size: 16px;
+  }
+
+  .blessing-section {
+    padding: 92px 0 80px;
+  }
+
+  .section-heading h2,
+  .draw-intro h2 {
+    font-size: clamp(40px, 12vw, 54px);
+  }
+
+  .section-copy {
+    font-size: 13px;
+  }
+
+  .form-panel {
+    padding: 22px 18px 25px;
+  }
+
+  .panel-topline {
+    padding-bottom: 18px;
+  }
+
+  .wall-toolbar {
+    margin: 0 18px;
+  }
+
+  .wall-feed {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .wish-card {
+    grid-template-columns: 34px 1fr;
+    gap: 11px;
+  }
+
+  .wish-number {
+    width: 32px;
+    height: 32px;
+    font-size: 9px;
+  }
+
+  .wish-time {
+    display: none;
+  }
+
+  .draw-section {
+    min-height: 0;
+    padding: 82px 18px 72px;
+  }
+
+  .draw-stage {
+    min-height: 480px;
+    margin: 0 -8px;
+  }
+
+  .box-scene {
+    width: 430px;
+    height: 345px;
+    margin-left: 50%;
+    transform: translateX(-50%) scale(0.88);
+  }
+
+  .open-button {
+    margin-top: -16px;
+  }
+
+  .winners-panel {
+    padding: 22px 18px;
+  }
+
+  footer {
+    grid-template-columns: auto 1fr;
+    padding: 42px 0 48px;
+  }
+
+  .footer-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 19px;
+    border-top: 1px solid var(--line);
+  }
+
+  .music-note-toast {
+    top: 85px;
+    right: 18px;
+  }
+
+  .bili-player {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.blessing-section[hidden],
+.draw-section[hidden] {
+  display: none !important;
+}
+
+.lucky-section {
+  position: relative;
+  min-height: 900px;
+  padding: 120px max(28px, calc((100vw - var(--max)) / 2)) 140px;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 76% 42%, rgba(31, 107, 78, 0.24), transparent 32rem),
+    linear-gradient(120deg, rgba(3, 14, 10, 0.94), rgba(12, 48, 35, 0.92));
+}
+
+.lucky-section::before {
+  position: absolute;
+  top: -18rem;
+  right: -12rem;
+  width: 54rem;
+  height: 54rem;
+  content: "";
+  border: 1px solid rgba(240, 198, 90, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 90px rgba(240, 198, 90, 0.02),
+    0 0 0 180px rgba(240, 198, 90, 0.014);
+}
+
+.lucky-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(460px, 1.12fr);
+  gap: 7%;
+  align-items: center;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.lucky-copy h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 6vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.03;
+}
+
+.lucky-copy h2 em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.lucky-intro {
+  max-width: 450px;
+  margin: 28px 0 30px;
+  color: var(--paper-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.prize-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 460px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.prize-showcase span {
+  min-height: 55px;
+  padding: 14px 16px;
+  color: #aebdb4;
+  background: rgba(4, 17, 12, 0.72);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.prize-showcase span:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.prize-showcase b {
+  display: block;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.lucky-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+  color: #7f968b;
+  font-size: 8px;
+}
+
+.lucky-rules span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lucky-rules i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.lucky-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 640px;
+}
+
+.lucky-aura {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 198, 90, 0.17), transparent 66%);
+  transform: translateX(-50%);
+  filter: blur(16px);
+}
+
+.lucky-sparkles {
+  position: absolute;
+  inset: 4% 2%;
+}
+
+.lucky-sparkles i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 16px rgba(240, 198, 90, 0.75);
+  animation: stage-twinkle 3s ease-in-out infinite;
+}
+
+.lucky-sparkles i:nth-child(1) {
+  top: 16%;
+  left: 9%;
+}
+
+.lucky-sparkles i:nth-child(2) {
+  top: 9%;
+  right: 16%;
+  animation-delay: -1.1s;
+}
+
+.lucky-sparkles i:nth-child(3) {
+  top: 42%;
+  left: 1%;
+  animation-delay: -2.2s;
+}
+
+.lucky-sparkles i:nth-child(4) {
+  top: 54%;
+  right: 2%;
+  animation-delay: -0.7s;
+}
+
+.lucky-sparkles i:nth-child(5) {
+  top: 73%;
+  left: 16%;
+  animation-delay: -1.7s;
+}
+
+.lucky-sparkles i:nth-child(6) {
+  top: 78%;
+  right: 13%;
+  animation-delay: -2.8s;
+}
+
+.lucky-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.gift-wrap {
+  position: relative;
+  width: 440px;
+  height: 385px;
+  margin: 10px auto -10px;
+  perspective: 1000px;
+}
+
+.gift-shadow {
+  position: absolute;
+  bottom: 29px;
+  left: 50%;
+  width: 290px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.43);
+  filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  z-index: 4;
+  width: 300px;
+  height: 190px;
+  overflow: hidden;
+  color: var(--paper);
+  border: 2px solid #7e2c22;
+  border-radius: 4px 4px 8px 8px;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.11), transparent 33%),
+    linear-gradient(145deg, #d95f4d, #ad3f31);
+  box-shadow:
+    inset 0 8px 20px rgba(255, 255, 255, 0.08),
+    0 24px 50px rgba(0, 0, 0, 0.27);
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+}
+
+.gift-body::after {
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  content: "MERRY CHRISTMAS · 2026";
+  color: rgba(255, 242, 210, 0.6);
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 87px;
+  left: 50%;
+  z-index: 12;
+  width: 330px;
+  height: 72px;
+  border: 2px solid #7d2b21;
+  border-radius: 4px;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.16), transparent 40%),
+    #e2604c;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.2);
+  transform: translateX(-50%);
+  transform-origin: 20% 100%;
+}
+
+.gift-lid::after {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(50% - 24px);
+  width: 48px;
+  content: "";
+  background: #f1c75b;
+  border-right: 1px solid #bc8730;
+  border-left: 1px solid #bc8730;
+}
+
+.gift-bow,
+.gift-bow-knot {
+  position: absolute;
+  z-index: 2;
+  top: -46px;
+  left: 50%;
+}
+
+.gift-bow {
+  width: 58px;
+  height: 42px;
+  border: 4px solid #d5a53f;
+  background: #f0c75c;
+}
+
+.gift-bow-left {
+  border-radius: 70% 30% 66% 34%;
+  transform: translateX(-110%) rotate(20deg);
+}
+
+.gift-bow-right {
+  border-radius: 30% 70% 34% 66%;
+  transform: translateX(10%) rotate(-20deg);
+}
+
+.gift-bow-knot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #6c4012;
+  border: 2px solid #b17b23;
+  border-radius: 50%;
+  background: var(--gold-light);
+  font-size: 17px;
+  transform: translate(-50%, 7px);
+}
+
+.gift-ribbon {
+  position: absolute;
+  z-index: 2;
+  background: #efc658;
+  box-shadow: inset 0 0 0 1px rgba(127, 81, 16, 0.4);
+}
+
+.gift-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 23px);
+  width: 46px;
+}
+
+.gift-ribbon-h {
+  right: 0;
+  bottom: 70px;
+  left: 0;
+  height: 30px;
+}
+
+.gift-tag {
+  position: absolute;
+  top: 22px;
+  left: 21px;
+  z-index: 4;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 5px 6px 0 rgba(6, 17, 13, 0.48);
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+}
+
+.gift-tag small {
+  font-family: var(--display);
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.gift-snowflake {
+  position: absolute;
+  right: 25px;
+  bottom: 28px;
+  z-index: 3;
+  color: rgba(255, 238, 194, 0.65);
+  font-size: 26px;
+}
+
+.prize-reveal {
+  position: absolute;
+  top: 102px;
+  left: 50%;
+  z-index: 25;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  align-items: center;
+  width: min(350px, 84vw);
+  padding: 21px 22px;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent 48%),
+    var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: translate(-50%, 70px) rotate(-4deg) scale(0.72);
+  pointer-events: none;
+  transition:
+    opacity 0.42s ease 0.55s,
+    transform 0.9s cubic-bezier(0.16, 0.8, 0.22, 1) 0.55s;
+}
+
+.prize-reveal::before,
+.prize-reveal::after {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  content: "";
+  border-radius: 50%;
+  background: var(--ink-soft);
+}
+
+.prize-reveal::before {
+  top: -6px;
+  left: 20%;
+}
+
+.prize-reveal::after {
+  right: 20%;
+  bottom: -6px;
+}
+
+.prize-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  color: var(--ink);
+  border: 1px solid rgba(6, 17, 13, 0.18);
+  border-radius: 50%;
+  background: var(--gold);
+  font-family: var(--serif);
+  font-size: 33px;
+  font-weight: 600;
+}
+
+.prize-reveal p {
+  margin: 0 0 3px;
+  color: #9b4a39;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.prize-reveal h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.prize-reveal div > span {
+  display: block;
+  margin-top: 5px;
+  color: #65736b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.gift-wrap.is-shaking .gift-body,
+.gift-wrap.is-shaking .gift-lid {
+  animation: gift-shake 0.34s ease-in-out 3;
+}
+
+@keyframes gift-shake {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: -7px 0;
+    rotate: -1.4deg;
+  }
+  70% {
+    translate: 7px -3px;
+    rotate: 1.4deg;
+  }
+}
+
+.gift-wrap.is-open .gift-lid {
+  transform: translate(-69%, -126px) rotate(-21deg);
+  transition: transform 0.88s cubic-bezier(0.16, 0.78, 0.22, 1);
+}
+
+.gift-wrap.is-open .gift-body {
+  animation: gift-settle 0.7s cubic-bezier(0.2, 0.82, 0.24, 1) both;
+}
+
+@keyframes gift-settle {
+  45% {
+    transform: translateX(-50%) scale(1.025, 0.975);
+  }
+}
+
+.gift-wrap.is-open .prize-reveal {
+  opacity: 1;
+  transform: translate(-50%, -132px) rotate(-1deg) scale(1);
+}
+
+.draw-gift-button {
+  position: relative;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-width: 280px;
+  min-height: 58px;
+  padding: 0 9px 0 24px;
+  color: var(--ink);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+  background: var(--gold);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+  font-size: 13px;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.draw-gift-button:hover:not(:disabled) {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.draw-gift-button:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.draw-gift-button .button-arrow {
+  width: 40px;
+  height: 40px;
+}
+
+.lucky-note {
+  margin: 12px 0 0;
+  color: #748b80;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.confetti-ribbon {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  width: 7px;
+  height: 17px;
+  border-radius: 1px;
+  background: var(--confetti-color);
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .lucky-section {
+    padding: 100px 24px 110px;
+  }
+
+  .lucky-shell {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .lucky-copy {
+    max-width: 620px;
+  }
+
+  .lucky-stage {
+    min-height: 620px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lucky-section {
+    padding: 85px 18px 80px;
+  }
+
+  .lucky-copy h2 {
+    font-size: clamp(48px, 15vw, 66px);
+  }
+
+  .lucky-intro {
+    font-size: 13px;
+  }
+
+  .prize-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prize-showcase span {
+    min-height: 52px;
+    padding: 12px;
+  }
+
+  .lucky-stage {
+    min-height: 555px;
+    margin: 0 -6px;
+  }
+
+  .gift-wrap {
+    width: 390px;
+    height: 365px;
+    margin-left: 50%;
+    transform: translateX(-50%) scale(0.86);
+    transform-origin: top center;
+  }
+
+  .draw-gift-button {
+    min-width: min(310px, 100%);
+    margin-top: 2px;
+  }
+
+  .prize-reveal {
+    grid-template-columns: 54px 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .prize-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+  }
+
+  .prize-reveal h3 {
+    font-size: 20px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#blessing-wall">跳到祝福墙</a>
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="snowfield" id="snowfield" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="圣诞留声机首页">
+      <span class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="brand-copy">XMAS <b>MIXTAPE</b></span>
+    </a>
+    <div class="top-actions">
+      <button class="music-button" id="music-button" type="button" aria-pressed="false" aria-label="开启背景音乐">
+        <span class="record-icon" aria-hidden="true"></span>
+        <span class="music-label">BGM</span>
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <a class="mini-cta" href="#lucky">抽圣诞礼物 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A VERY HIP-HOP CHRISTMAS</p>
+          <h1 id="hero-title">
+            圣诞快乐
+            <span>把好运拆开</span>
+          </h1>
+          <p class="hero-intro">
+            圣诞倒计时已经开始。拆一份属于你的小礼物，
+            看看这个冬天会掉落什么好运。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#lucky">
+              <span>提前拆一份圣诞礼物</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button class="text-button" id="share-button" type="button">
+              <span aria-hidden="true">⌁</span> 分享圣诞树
+            </button>
+          </div>
+          <div class="micro-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            每人一次 · 礼物随机掉落
+          </div>
+        </div>
+
+        <div class="tree-stage reveal" aria-label="挂满说唱玩偶和黑胶唱片的圣诞树插画">
+          <div class="floating-note note-one" aria-hidden="true">
+            <span>MERRY</span>
+            <b>CHRISTMAS</b>
+          </div>
+          <div class="floating-note note-two" aria-hidden="true">
+            <span>DROP</span>
+            <b>12.25</b>
+          </div>
+
+          <svg class="tree-svg" viewBox="0 0 760 880" role="img" aria-labelledby="tree-title tree-desc">
+            <title id="tree-title">说唱主题圣诞树</title>
+            <desc id="tree-desc">一棵发光的圣诞树，树上挂满戴着帽子、金链和耳机的说唱玩偶，以及黑胶唱片、磁带和麦克风。</desc>
+            <defs>
+              <radialGradient id="treeGlow" cx="50%" cy="45%" r="58%">
+                <stop offset="0" stop-color="#44b58b" stop-opacity=".28"/>
+                <stop offset=".7" stop-color="#164e3b" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#071a14" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pineFront" x1=".15" y1="0" x2=".9" y2="1">
+                <stop offset="0" stop-color="#247257"/>
+                <stop offset=".45" stop-color="#15513d"/>
+                <stop offset="1" stop-color="#0a3428"/>
+              </linearGradient>
+              <linearGradient id="pineSide" x1="0" y1=".4" x2="1" y2=".8">
+                <stop offset="0" stop-color="#0e4434"/>
+                <stop offset=".55" stop-color="#1f694f"/>
+                <stop offset="1" stop-color="#0a3729"/>
+              </linearGradient>
+              <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0a8"/>
+                <stop offset=".45" stop-color="#f5c453"/>
+                <stop offset="1" stop-color="#c78125"/>
+              </linearGradient>
+              <linearGradient id="silver" x1=".2" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#e9fff4"/>
+                <stop offset="1" stop-color="#75b9a1"/>
+              </linearGradient>
+              <radialGradient id="vinyl" cx="50%" cy="45%" r="58%">
+                <stop offset="0" stop-color="#415a53"/>
+                <stop offset=".12" stop-color="#1e2e2a"/>
+                <stop offset=".65" stop-color="#0a1110"/>
+                <stop offset="1" stop-color="#020605"/>
+              </radialGradient>
+              <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".35"/>
+              </filter>
+              <pattern id="tapeStripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="14" fill="#e75b43"/>
+                <rect x="7" width="7" height="14" fill="#f7eacb"/>
+              </pattern>
+            </defs>
+
+            <ellipse cx="380" cy="794" rx="272" ry="52" fill="url(#treeGlow)"/>
+            <ellipse cx="380" cy="790" rx="236" ry="36" fill="#020907" opacity=".64"/>
+
+            <g class="tree-base" filter="url(#shadow)">
+              <path d="M344 700h72l13 91h-98z" fill="#8a502b"/>
+              <path d="M354 700h18l5 91h-17z" fill="#b87542" opacity=".65"/>
+              <path d="M253 746h254l34 59H219z" fill="#8d5331"/>
+              <path d="M246 757h267l13 23H234z" fill="#b06e3e"/>
+              <path d="M219 805h322v16H219z" fill="#4b291e"/>
+              <path d="M241 766l16 39M311 766l10 39M387 766l-2 39M464 766l-12 39" stroke="#6d3d28" stroke-width="3" opacity=".7"/>
+            </g>
+
+            <g class="tree-crown" filter="url(#shadow)">
+              <!-- Five overlapping branch tiers make a classic, fuller Christmas tree silhouette. -->
+              <path d="M381 134c-12 31-24 60-35 84l-31 52 37-14-19 31 48-17 48 17-19-31 37 14-31-52c-11-24-23-53-35-84z" fill="#0b3c2d"/>
+              <path d="M381 226c-26 36-52 70-83 104l-55 58 64-18-29 37 68-20-26 39 61-22 61 22-26-39 68 20-29-37 64 18-55-58c-31-34-57-68-83-104z" fill="#104a37"/>
+              <path d="M381 341c-36 41-74 79-114 115l-70 56 84-21-41 44 86-23-34 45 89-27 89 27-34-45 86 23-41-44 84 21-70-56c-40-36-78-74-114-115z" fill="#14513c"/>
+              <path d="M381 468c-43 49-89 87-136 124l-92 68 105-24-46 47 108-30-42 53 103-29 103 29-42-53 108 30-46-47 105 24-92-68c-47-37-93-75-136-124z" fill="#176048"/>
+              <path d="M381 594c-44 41-94 76-146 110L141 777l112-25-48 44 120-31-40 52 96-29 96 29-40-52 120 31-48-44 112 25-94-73c-52-34-102-69-146-110z" fill="url(#pineFront)"/>
+
+              <g fill="none" stroke="#70b491" stroke-width="2.2" stroke-linecap="round" opacity=".42">
+                <path d="M381 159c-2 26-2 52-3 77M353 270l-35-16M410 270l35-16M326 375l-48-20M436 375l48-20M289 499l-57-20M473 499l57-20M264 632l-68-20M498 632l68-20"/>
+                <path d="M300 447l-29 31M463 447l29 31M250 568l-27 25M513 568l27 25M213 679l-31 23M548 679l31 23"/>
+              </g>
+              <g fill="#b9ead7" opacity=".35">
+                <circle cx="350" cy="271" r="3"/><circle cx="412" cy="270" r="2.5"/>
+                <circle cx="319" cy="376" r="3"/><circle cx="442" cy="375" r="2.5"/>
+                <circle cx="283" cy="499" r="3"/><circle cx="479" cy="500" r="2.5"/>
+                <circle cx="258" cy="632" r="3"/><circle cx="504" cy="633" r="2.5"/>
+                <circle cx="236" cy="722" r="2.5"/><circle cx="528" cy="720" r="3"/>
+              </g>
+            </g>
+
+            <g class="tree-garlands" fill="none" stroke-linecap="round">
+              <path d="M282 347c54 51 144 55 204-4" stroke="#d5f6dd" stroke-width="3" opacity=".5"/>
+              <path d="M237 514c89 65 193 70 291-7" stroke="#f4ca65" stroke-width="3" opacity=".62"/>
+              <path d="M208 662c99 66 232 78 352-11" stroke="#e6fff6" stroke-width="3" opacity=".45"/>
+            </g>
+
+            <g class="tree-lights" filter="url(#softGlow)">
+              <circle cx="291" cy="347" r="6" fill="#ffe9a0"/>
+              <circle cx="332" cy="369" r="5" fill="#ff7d66"/>
+              <circle cx="381" cy="377" r="6" fill="#d8fff1"/>
+              <circle cx="432" cy="363" r="5" fill="#ffdb6e"/>
+              <circle cx="475" cy="339" r="5" fill="#ff846d"/>
+              <circle cx="254" cy="520" r="5" fill="#ffcf58"/>
+              <circle cx="310" cy="551" r="6" fill="#eafff5"/>
+              <circle cx="371" cy="568" r="5" fill="#ff6d58"/>
+              <circle cx="435" cy="553" r="6" fill="#ffe994"/>
+              <circle cx="507" cy="515" r="5" fill="#c9fff0"/>
+              <circle cx="244" cy="670" r="6" fill="#ffdd77"/>
+              <circle cx="315" cy="698" r="5" fill="#ff806b"/>
+              <circle cx="383" cy="707" r="6" fill="#ebfff7"/>
+              <circle cx="454" cy="695" r="5" fill="#ffd35d"/>
+              <circle cx="524" cy="661" r="6" fill="#ff806b"/>
+            </g>
+
+            <g class="hanging-ornaments">
+              <g transform="translate(269 436) rotate(-6)">
+                <path d="M0-50v30" stroke="#f0c96b" stroke-width="2"/>
+                <circle cy="-52" r="5" fill="#f4d47b"/>
+                <g transform="translate(0 27)">
+                  <rect x="-17" y="-21" width="34" height="45" rx="13" fill="#cd4b3d"/>
+                  <rect x="-12" y="-3" width="24" height="19" rx="8" fill="#f1c598"/>
+                  <path d="M-16-5c1-14 31-17 33-1-8-5-13-9-17-15-4 7-8 11-16 16z" fill="#f2ce6b"/>
+                  <path d="M-11 0h9v5h-9zM2 0h9v5H2z" fill="#101714"/>
+                  <path d="M-10 20h20" stroke="#f3cf67" stroke-width="3" stroke-linecap="round"/>
+                  <circle cy="23" r="3" fill="#f4d56f"/>
+                  <rect x="-13" y="30" width="9" height="17" rx="4" fill="#0c3b2e"/>
+                  <rect x="4" y="30" width="9" height="17" rx="4" fill="#0c3b2e"/>
+                </g>
+              </g>
+
+              <g transform="translate(458 423) rotate(5)">
+                <path d="M0-48v28" stroke="#f0c96b" stroke-width="2"/>
+                <circle cy="-49" r="5" fill="#f4d47b"/>
+                <g transform="translate(0 29)">
+                  <rect x="-22" y="-22" width="44" height="47" rx="15" fill="#e9b84e"/>
+                  <rect x="-12" y="-5" width="24" height="20" rx="8" fill="#8c5236"/>
+                  <path d="M-23-8c0-18 47-21 47 0-7-6-13-8-17-16-7 7-17 14-30 16z" fill="#174737"/>
+                  <circle cx="-13" cy="-1" r="4" fill="#17241f"/>
+                  <circle cx="13" cy="-1" r="4" fill="#17241f"/>
+                  <path d="M-9-1h18" stroke="#17241f" stroke-width="2"/>
+                  <path d="M-13 20c8 7 18 7 26 0" fill="none" stroke="#f5dfa8" stroke-width="3" stroke-linecap="round"/>
+                  <circle cy="26" r="4" fill="#f6e2a5"/>
+                  <rect x="-15" y="35" width="9" height="15" rx="4" fill="#13372d"/>
+                  <rect x="6" y="35" width="9" height="15" rx="4" fill="#13372d"/>
+                  <path d="M24 3h10v11H24z" fill="#203c35"/>
+                  <path d="M30 14v8" stroke="#d5fff0" stroke-width="2"/>
+                  <circle cx="30" cy="24" r="3" fill="#d5fff0"/>
+                </g>
+              </g>
+
+              <g transform="translate(304 582) rotate(-4)">
+                <path d="M0-38v22" stroke="#f0c96b" stroke-width="2"/>
+                <circle cy="-39" r="4.5" fill="#f4d47b"/>
+                <g transform="translate(0 30)">
+                  <rect x="-18" y="-22" width="36" height="45" rx="12" fill="#d8efe2"/>
+                  <rect x="-12" y="-6" width="24" height="20" rx="8" fill="#b56d47"/>
+                  <path d="M-17-7c2-16 33-17 34 1-7-6-10-10-14-17-6 8-12 12-20 16z" fill="#dd5c43"/>
+                  <path d="M-19-14h8v8h-8zM11-14h8v8h-8z" fill="#18221e"/>
+                  <path d="M-12-9c7-5 17-5 24 0" fill="#19231f"/>
+                  <path d="M-9 18c7 4 12 4 18 0" fill="none" stroke="#543222" stroke-width="3" stroke-linecap="round"/>
+                  <circle cy="22" r="3.5" fill="#f1c85e"/>
+                  <rect x="-14" y="28" width="9" height="17" rx="4" fill="#245b46"/>
+                  <rect x="5" y="28" width="9" height="17" rx="4" fill="#245b46"/>
+                </g>
+              </g>
+
+              <g transform="translate(475 592) rotate(6)">
+                <path d="M0-43v25" stroke="#f0c96b" stroke-width="2"/>
+                <circle cy="-44" r="4.5" fill="#f4d47b"/>
+                <g transform="translate(0 30)">
+                  <rect x="-17" y="-22" width="34" height="45" rx="13" fill="#315b91"/>
+                  <rect x="-12" y="-4" width="24" height="19" rx="8" fill="#9a5c3e"/>
+                  <path d="M-17-7c1-16 34-16 34 1-8-7-11-11-15-17-5 7-11 12-19 16z" fill="#101916"/>
+                  <path d="M-18-16h36v6h-36z" fill="#f1c452"/>
+                  <path d="M-11-1h8v5h-8zM3-1h8v5H3z" fill="#0d1714"/>
+                  <path d="M-8 20c6 3 11 3 17-1" fill="none" stroke="#482b20" stroke-width="3" stroke-linecap="round"/>
+                  <circle cy="24" r="3.5" fill="#f1c452"/>
+                  <rect x="-13" y="29" width="8" height="16" rx="4" fill="#0c2738"/>
+                  <rect x="5" y="29" width="8" height="16" rx="4" fill="#0c2738"/>
+                </g>
+              </g>
+
+              <g transform="translate(227 620) rotate(-11)">
+                <path d="M0-38v21" stroke="#d9beff" stroke-width="2" opacity=".75"/>
+                <circle cy="-39" r="4" fill="#e7cae7"/>
+                <g transform="translate(0 0)">
+                  <circle r="29" fill="url(#vinyl)" stroke="#f0ca66" stroke-width="3"/>
+                  <circle r="10" fill="#db5743"/>
+                  <circle r="3" fill="#071a14"/>
+                  <path d="M-24-8a26 26 0 0 1 9-12" fill="none" stroke="#59726a" stroke-width="1.5" opacity=".8"/>
+                </g>
+              </g>
+
+              <g transform="translate(535 533) rotate(8)">
+                <path d="M0-38v20" stroke="#d9beff" stroke-width="2" opacity=".75"/>
+                <circle cy="-39" r="4" fill="#e7cae7"/>
+                <g transform="translate(0 0)">
+                  <circle r="27" fill="url(#vinyl)" stroke="#dff7ec" stroke-width="3"/>
+                  <circle r="10" fill="#f1c755"/>
+                  <circle r="3" fill="#071a14"/>
+                  <path d="M-20-11a24 24 0 0 1 10-10" fill="none" stroke="#72938a" stroke-width="1.5" opacity=".8"/>
+                </g>
+              </g>
+
+              <g transform="translate(393 319) rotate(3)">
+                <path d="M0-57v34" stroke="#f0c96b" stroke-width="2"/>
+                <circle cy="-59" r="5" fill="#f4d47b"/>
+                <g transform="translate(0 30)">
+                  <rect x="-21" y="-24" width="42" height="50" rx="15" fill="#e8f0de"/>
+                  <rect x="-12" y="-7" width="24" height="21" rx="9" fill="#7d4932"/>
+                  <path d="M-19-8c1-15 17-20 23-10 4 6 10 7 16 10-10 2-18 4-25 10-3-6-8-9-14-10z" fill="#18221d"/>
+                  <path d="M-17-6c-5 3-8 11-4 16M18-6c5 3 8 11 4 16" fill="none" stroke="#18221d" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M-11-1h8v5h-8zM3-1h8v5H3z" fill="#18221d"/>
+                  <path d="M-8 20c6 3 12 3 17-1" fill="none" stroke="#44271d" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M-12 29c-1 8 3 13 12 13s13-5 12-13" fill="none" stroke="#f3c553" stroke-width="3" stroke-linecap="round"/>
+                  <circle cy="45" r="5" fill="#f3c553"/>
+                  <rect x="-14" y="42" width="8" height="17" rx="4" fill="#a74839"/>
+                  <rect x="6" y="42" width="8" height="17" rx="4" fill="#a74839"/>
+                </g>
+              </g>
+            </g>
+
+            <g transform="translate(381 103)" filter="url(#softGlow)">
+              <g class="star">
+                <path d="M0-54L15-17 55-15 23 10 34 49 0 27-34 49-23 10-55-15-15-17z" fill="url(#gold)"/>
+                <path d="M0-39L11-12 39-10 16 7 24 35 0 19-24 35-16 7-39-10-11-12z" fill="#fff0a6" opacity=".55"/>
+              </g>
+            </g>
+
+            <g class="base-gifts" filter="url(#shadow)">
+              <g transform="translate(234 760) rotate(-4)">
+                <rect width="76" height="62" rx="2" fill="#d95543"/>
+                <rect width="76" height="62" fill="url(#tapeStripe)" opacity=".16"/>
+                <rect x="31" width="14" height="62" fill="#f1c454"/>
+                <rect y="27" width="76" height="12" fill="#f1c454"/>
+                <path d="M38-7c-25-2-24-19-12-16 10 2 12 11 12 16zm0 0c25-2 24-19 12-16-10 2-12 11-12 16z" fill="#f1c454"/>
+              </g>
+              <g transform="translate(466 775) rotate(3)">
+                <rect width="82" height="55" rx="2" fill="#e1b44c"/>
+                <rect x="34" width="14" height="55" fill="#194a39"/>
+                <rect y="24" width="82" height="11" fill="#194a39"/>
+                <path d="M40-7c-24-1-22-18-10-15 9 2 10 10 10 15zm0 0c24-1 22-18 10-15-9 2-10 10-10 15z" fill="#f1e8c9"/>
+              </g>
+              <g transform="translate(320 774) rotate(-2)">
+                <rect width="60" height="52" rx="2" fill="#e6efe0"/>
+                <rect x="24" width="12" height="52" fill="#df5d46"/>
+                <rect y="22" width="60" height="10" fill="#df5d46"/>
+                <circle cx="30" cy="6" r="10" fill="none" stroke="#e4bd56" stroke-width="4"/>
+              </g>
+            </g>
+
+            <g class="music-note note-a" fill="#f6d478" transform="translate(573 252)">
+              <path d="M13 0v41c0 12-23 16-23 1 0-8 8-12 16-10V13l26-8v31c0 13-23 16-23 1 0-8 8-12 16-10V0z"/>
+            </g>
+            <g class="music-note note-b" fill="#bff3dc" transform="translate(163 360) scale(.7)">
+              <path d="M13 0v41c0 12-23 16-23 1 0-8 8-12 16-10V13l26-8v31c0 13-23 16-23 1 0-8 8-12 16-10V0z"/>
+            </g>
+          </svg>
+          <div class="tree-caption">
+            <span class="tree-caption-star" aria-hidden="true">✦</span>
+            <span>EVERY ORNAMENT HAS A STORY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="countdown-bar reveal" aria-label="距离圣诞节开奖倒计时">
+        <div class="countdown-title">
+          <span class="countdown-kicker">CHRISTMAS DROP</span>
+          <strong>距离圣诞节</strong>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><b data-unit="days">--</b><span>天</span></div>
+          <i>:</i>
+          <div><b data-unit="hours">--</b><span>时</span></div>
+          <i>:</i>
+          <div><b data-unit="minutes">--</b><span>分</span></div>
+          <i>:</i>
+          <div><b data-unit="seconds">--</b><span>秒</span></div>
+        </div>
+        <div class="countdown-date">12 / 25 <span>一起拆礼物</span></div>
+      </div>
+    </section>
+
+    <section class="blessing-section" id="blessing-wall" aria-labelledby="blessing-title" hidden>
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE WISH WALL</p>
+          <h2 id="blessing-title">把你的祝福，<br><em>留在这里。</em></h2>
+        </div>
+        <p class="section-copy">
+          一句真心话就够了。提交后会获得专属参与券，
+          所有祝福都会在圣诞节当天进入纸箱。
+        </p>
+      </div>
+
+      <div class="blessing-layout">
+        <div class="form-panel reveal">
+          <div class="panel-topline">
+            <span>01 / WRITE A NOTE</span>
+            <span class="live-pill"><i></i> 留言进行中</span>
+          </div>
+          <form id="blessing-form" novalidate>
+            <label class="field-label" for="friend-name">怎么称呼你？</label>
+            <div class="input-wrap">
+              <span class="field-index">01</span>
+              <input id="friend-name" name="name" type="text" maxlength="16" autocomplete="nickname" placeholder="你的名字或昵称" required>
+            </div>
+
+            <label class="field-label" for="friend-message">写一句圣诞祝福</label>
+            <div class="textarea-wrap">
+              <span class="field-index">02</span>
+              <textarea id="friend-message" name="message" maxlength="100" rows="5" placeholder="愿你的冬天有热咖啡、好音乐，还有数不完的好运……" required></textarea>
+              <span class="char-count"><b id="char-count">0</b>/100</span>
+            </div>
+
+            <label class="consent">
+              <input id="consent" type="checkbox" required>
+              <span class="checkmark" aria-hidden="true"></span>
+              <span>我知道这条祝福会公开展示，并参与圣诞抽奖</span>
+            </label>
+
+            <button class="primary-button submit-button" id="submit-button" type="submit">
+              <span class="submit-label">挂上圣诞树</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="ticket-card" id="ticket-card" hidden>
+            <div class="ticket-punch" aria-hidden="true"></div>
+            <div>
+              <span>YOUR ENTRY TICKET</span>
+              <strong id="ticket-number">#A-001</strong>
+            </div>
+            <p>祝福已挂上树<br>圣诞开奖时见</p>
+          </div>
+        </div>
+
+        <div class="wall-panel reveal">
+          <div class="wall-toolbar">
+            <div>
+              <span class="wall-label">02 / WISHES ON THE TREE</span>
+              <h3>已经挂上的祝福</h3>
+            </div>
+            <div class="wall-count"><b id="wall-count">00</b><span>条</span></div>
+          </div>
+          <div class="wall-feed" id="wall-feed" aria-live="polite">
+            <div class="wall-loading">
+              <span></span><span></span><span></span>
+              正在把祝福挂上树
+            </div>
+          </div>
+          <button class="load-more" id="load-more" type="button" hidden>再看几条 <span>↓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="draw-section" id="draw-section" aria-labelledby="draw-title" hidden>
+      <div class="draw-intro reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE CHRISTMAS DROP</p>
+        <h2 id="draw-title">好运不藏在袜子里，<br><em>藏在纸箱里。</em></h2>
+        <p>
+          圣诞节零点，所有参与祝福会进入纸箱。
+          开箱后，中奖好友的头像会一个个冒出来。
+        </p>
+        <div class="prize-list" id="prize-list">
+          <div><span>01</span><strong>¥5.20 圣诞红包</strong><b>随机掉落</b></div>
+          <div><span>02</span><strong>¥8.88 好运红包</strong><b>随机掉落</b></div>
+          <div><span>03</span><strong>奶茶一杯</strong><b>随机掉落</b></div>
+          <div><span>04</span><strong>咖啡一杯</strong><b>随机掉落</b></div>
+          <div><span>05</span><strong>圣诞见一面</strong><b>随机掉落</b></div>
+        </div>
+        <div class="draw-meta">
+          <span><i class="status-dot"></i> 留言自动参与</span>
+          <span>公平随机抽取</span>
+          <span>每人一张参与券</span>
+        </div>
+      </div>
+
+      <div class="draw-stage reveal" id="draw-stage">
+        <div class="stage-sparkles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="lotto-confetti" id="lotto-confetti" aria-hidden="true"></div>
+        <div class="box-scene" id="box-scene">
+          <div class="box-label-top">LUCKY<br>DROP</div>
+          <div class="box-lid">
+            <span class="box-tape">★</span>
+          </div>
+          <div class="box-interior"></div>
+          <div class="box-front">
+            <div class="box-stamp">
+              <span>OPEN</span>
+              <b>12.25</b>
+            </div>
+            <p>FRIENDS WITH<br>GOOD LUCK</p>
+            <small>THIS SIDE UP · XMAS MIXTAPE</small>
+          </div>
+          <div class="box-side"></div>
+          <div class="friend-avatars" id="friend-avatars" aria-hidden="true"></div>
+        </div>
+        <button class="open-button" id="open-button" type="button">
+          <span class="open-button-icon" aria-hidden="true">✦</span>
+          <span id="open-button-label">等待圣诞节开箱</span>
+        </button>
+        <p class="draw-stage-note" id="draw-stage-note">纸箱会在圣诞节零点自动打开</p>
+        <div class="winners-panel" id="winners-panel" hidden>
+          <div class="winner-heading">
+            <span>CONGRATULATIONS</span>
+            <h3>圣诞好运揭晓</h3>
+          </div>
+          <div class="winner-list" id="winner-list"></div>
+          <p>每位中奖朋友随机获得一种礼物，请截图私信领取</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lucky-section" id="lucky" aria-labelledby="lucky-title">
+      <div class="lucky-shell">
+        <div class="lucky-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ONE BOX · ONE WISH</p>
+          <h2 id="lucky-title">拆一份<br><em>圣诞好运。</em></h2>
+          <p class="lucky-intro">
+            没有复杂规则。每人拆一次，礼物已经偷偷放进盒子里，
+            就看你今天的手气。
+          </p>
+
+          <div class="prize-showcase" aria-label="奖品池">
+            <span><b>¥8.88</b> 红包</span>
+            <span><b>¥5.20</b> 红包</span>
+            <span><b>¥2.00</b> 红包</span>
+            <span><b>¥1.00</b> 红包</span>
+            <span><b>热奶茶</b> 一杯</span>
+            <span><b>热咖啡</b> 一杯</span>
+            <span><b>热可可</b> 一杯</span>
+            <span><b>圣诞甜点</b> 一份</span>
+            <span><b>炸鸡</b> 一份</span>
+            <span><b>汉堡</b> 一份</span>
+            <span><b>披萨</b> 一份</span>
+            <span><b>电影票</b> 一张</span>
+            <span><b>书</b> 一本</span>
+            <span><b>圣诞花束</b> 一束</span>
+            <span><b>专属点歌</b> 一首</span>
+            <span><b>手写祝福卡</b> 一张</span>
+            <span><b>圣诞见一面</b> 一次</span>
+            <span><b>新年拥抱</b> 一个</span>
+            <span><b>圣诞合影</b> 一张</span>
+            <span><b>圣诞糖果</b> 一份</span>
+          </div>
+
+          <div class="lucky-rules">
+            <span><i></i> 每人限抽一次</span>
+            <span><i></i> 中奖结果即时揭晓</span>
+            <span><i></i> 截图即可领取</span>
+          </div>
+        </div>
+
+        <div class="lucky-stage reveal" id="lucky-stage">
+          <div class="lucky-aura" aria-hidden="true"></div>
+          <div class="lucky-sparkles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="lucky-confetti" id="lucky-confetti" aria-hidden="true"></div>
+
+          <div class="gift-wrap" id="gift-wrap">
+            <div class="gift-shadow" aria-hidden="true"></div>
+            <div class="gift-lid" aria-hidden="true">
+              <span class="gift-bow gift-bow-left"></span>
+              <span class="gift-bow gift-bow-right"></span>
+              <span class="gift-bow-knot">✦</span>
+            </div>
+            <div class="gift-body" aria-hidden="true">
+              <div class="gift-ribbon gift-ribbon-v"></div>
+              <div class="gift-ribbon gift-ribbon-h"></div>
+              <div class="gift-tag">TO: YOU<br><small>WITH LOVE</small></div>
+              <div class="gift-snowflake">✦</div>
+            </div>
+
+            <article class="prize-reveal" id="prize-reveal" aria-live="polite">
+              <span class="prize-icon" id="prize-icon">✦</span>
+              <div>
+                <p>YOUR CHRISTMAS GIFT</p>
+                <h3 id="prize-name">圣诞好运</h3>
+                <span id="prize-note">愿这个冬天，总有好事情发生。</span>
+              </div>
+            </article>
+          </div>
+
+          <button class="draw-gift-button" id="draw-gift-button" type="button">
+            <span id="draw-gift-label">拆开我的圣诞礼物</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="lucky-note" id="lucky-note">礼物已打包，桌面端和手机端都能拆</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-record" aria-hidden="true"><span></span></div>
+    <div>
+      <strong>MERRY CHRISTMAS</strong>
+      <p>愿你的这个圣诞，beat 不停，好运不断。</p>
+    </div>
+    <div class="footer-actions">
+      <button id="footer-share" type="button">分享这个圣诞夜晚 ↗</button>
+      <a href="#top">回到树下 ↑</a>
+    </div>
+  </footer>
+
+  <aside class="bili-player is-audio-mode" id="bili-player" aria-label="B 站背景音乐播放器" hidden>
+    <div class="bili-player-head">
+      <div>
+        <span>NOW PLAYING · FROM 00:40</span>
+        <strong>All I Want for Christmas Is You</strong>
+      </div>
+      <button id="close-bili" type="button" aria-label="关闭音乐播放器">×</button>
+    </div>
+    <div class="bili-frame-wrap">
+      <iframe
+        id="bili-frame"
+        title="Mariah Carey - All I Want for Christmas Is You"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="bili-player-foot">
+      <span>音乐来自 B 站官方播放器</span>
+      <button id="toggle-bili-video" type="button">展开视频</button>
+      <a href="https://www.bilibili.com/video/BV146CYBjEf4?t=40&autoplay=1" target="_blank" rel="noopener noreferrer">原视频 ↗</a>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="music-note-toast" id="music-note">点击右上角唱片，播放视频中的圣诞 BGM</div>
+
+  <script>
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    drawAt: "2026-12-25T00:00:00+08:00",
+    storageKey: "xmas-lucky-gift-2026-equal",
+    prizes: [
+      {
+        id: "cash-888",
+        name: "¥8.88 圣诞红包",
+        icon: "¥",
+        weight: 1,
+        note: "一份很具体的小运气，已经装进口袋。"
+      },
+      {
+        id: "cash-520",
+        name: "¥5.20 圣诞红包",
+        icon: "¥",
+        weight: 1,
+        note: "金额不大，但今天的开心是满分。"
+      },
+      {
+        id: "cash-200",
+        name: "¥2.00 小幸运红包",
+        icon: "¥",
+        weight: 1,
+        note: "小小的好运也是好运，圣诞快乐。"
+      },
+      {
+        id: "cash-100",
+        name: "¥1.00 平安红包",
+        icon: "¥",
+        weight: 1,
+        note: "一块钱买不到什么，但好运可以从这里开始。"
+      },
+      {
+        id: "milk-tea",
+        name: "热奶茶一杯",
+        icon: "茶",
+        weight: 1,
+        note: "半糖、去冰，再加一份圣诞好心情。"
+      },
+      {
+        id: "coffee",
+        name: "热咖啡一杯",
+        icon: "咖",
+        weight: 1,
+        note: "愿你的冬天有香气，也有精神。"
+      },
+      {
+        id: "cocoa",
+        name: "热可可一杯",
+        icon: "可",
+        weight: 1,
+        note: "热可可和圣诞夜，是天生一对。"
+      },
+      {
+        id: "dessert",
+        name: "圣诞甜点一份",
+        icon: "甜",
+        weight: 1,
+        note: "圣诞节当然要有一点甜。"
+      },
+      {
+        id: "chicken",
+        name: "炸鸡一份",
+        icon: "香",
+        weight: 1,
+        note: "快乐很简单：热乎乎的炸鸡和你。"
+      },
+      {
+        id: "burger",
+        name: "汉堡一份",
+        icon: "堡",
+        weight: 1,
+        note: "热量先放一边，开心比较重要。"
+      },
+      {
+        id: "pizza",
+        name: "披萨一份",
+        icon: "披",
+        weight: 1,
+        note: "圣诞派对已经给你留了一块。"
+      },
+      {
+        id: "movie",
+        name: "电影票一张",
+        icon: "影",
+        weight: 1,
+        note: "选一部喜欢的电影，把节日过成首映。"
+      },
+      {
+        id: "book",
+        name: "书一本",
+        icon: "书",
+        weight: 1,
+        note: "留一点安静的时间，读一个喜欢的故事。"
+      },
+      {
+        id: "flowers",
+        name: "圣诞花束一束",
+        icon: "花",
+        weight: 1,
+        note: "节日要有花，普通的一天也是。"
+      },
+      {
+        id: "song",
+        name: "专属圣诞点歌一首",
+        icon: "♪",
+        weight: 1,
+        note: "说出你想听的歌，我会认真把它放到歌单里。"
+      },
+      {
+        id: "card",
+        name: "手写祝福卡一张",
+        icon: "信",
+        weight: 1,
+        note: "认真写给你的祝福，只送这一份。"
+      },
+      {
+        id: "meet",
+        name: "圣诞见一面",
+        icon: "✦",
+        weight: 1,
+        note: "把这个冬天欠下的见面，补在圣诞节之后。"
+      },
+      {
+        id: "hug",
+        name: "一个新年拥抱",
+        icon: "∞",
+        weight: 1,
+        note: "有效期很长，见面时随时兑现。"
+      },
+      {
+        id: "photo",
+        name: "圣诞合影一张",
+        icon: "合",
+        weight: 1,
+        note: "把这次圣诞节留在照片里。"
+      },
+      {
+        id: "candy",
+        name: "圣诞糖果一份",
+        icon: "糖",
+        weight: 1,
+        note: "甜一点，今天就算完美收尾。"
+      }
+    ]
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const isPreview = params.get("preview") === "draw";
+  const autoAnimate = isPreview && params.get("animate") === "1";
+  const drawTime = new Date(CONFIG.drawAt).getTime();
+
+  const elements = {
+    countdown: document.getElementById("countdown"),
+    countdownTitle: document.querySelector(".countdown-title strong"),
+    countdownDate: document.querySelector(".countdown-date"),
+    giftWrap: document.getElementById("gift-wrap"),
+    drawButton: document.getElementById("draw-gift-button"),
+    drawLabel: document.getElementById("draw-gift-label"),
+    luckyNote: document.getElementById("lucky-note"),
+    prizeIcon: document.getElementById("prize-icon"),
+    prizeName: document.getElementById("prize-name"),
+    prizeNote: document.getElementById("prize-note"),
+    confetti: document.getElementById("lucky-confetti"),
+    musicButton: document.getElementById("music-button"),
+    musicNote: document.getElementById("music-note"),
+    biliPlayer: document.getElementById("bili-player"),
+    biliFrame: document.getElementById("bili-frame"),
+    closeBili: document.getElementById("close-bili"),
+    toggleBiliVideo: document.getElementById("toggle-bili-video"),
+    shareButton: document.getElementById("share-button"),
+    footerShare: document.getElementById("footer-share"),
+    toast: document.getElementById("toast")
+  };
+
+  let isAnimating = false;
+  let toastTimer;
+  let hasShownMusicHint = false;
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // The gift is still usable when local storage is unavailable.
+    }
+  }
+
+  function showToast(message, variant = "") {
+    window.clearTimeout(toastTimer);
+    elements.toast.textContent = message;
+    elements.toast.classList.toggle("toast-music", variant === "music");
+    elements.toast.classList.add("is-visible");
+    toastTimer = window.setTimeout(() => {
+      elements.toast.classList.remove("is-visible");
+    }, variant === "music" ? 5200 : 3000);
+  }
+
+  function pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const distance = drawTime - Date.now();
+    if (distance <= 0) {
+      ["days", "hours", "minutes", "seconds"].forEach((unit) => {
+        const node = elements.countdown.querySelector(`[data-unit="${unit}"]`);
+        if (node) node.textContent = "00";
+      });
+      elements.countdownTitle.textContent = "圣诞快乐";
+      elements.countdownDate.innerHTML = "MERRY CHRISTMAS <span>礼物可以拆了</span>";
+      return;
+    }
+
+    const days = Math.floor(distance / 86_400_000);
+    const hours = Math.floor((distance % 86_400_000) / 3_600_000);
+    const minutes = Math.floor((distance % 3_600_000) / 60_000);
+    const seconds = Math.floor((distance % 60_000) / 1000);
+    const values = { days, hours, minutes, seconds };
+    Object.entries(values).forEach(([unit, value]) => {
+      const node = elements.countdown.querySelector(`[data-unit="${unit}"]`);
+      if (node) node.textContent = pad(value);
+    });
+  }
+
+  function pickPrize() {
+    const array = new Uint32Array(1);
+    if (window.crypto?.getRandomValues) {
+      window.crypto.getRandomValues(array);
+    } else {
+      array[0] = Math.floor(Math.random() * 0xffffffff);
+    }
+    const random = array[0] / 4294967296;
+    const total = CONFIG.prizes.reduce((sum, prize) => sum + prize.weight, 0);
+    let threshold = random * total;
+    for (const prize of CONFIG.prizes) {
+      threshold -= prize.weight;
+      if (threshold <= 0) return prize;
+    }
+    return CONFIG.prizes[CONFIG.prizes.length - 1];
+  }
+
+  function getStoredPrize() {
+    const id = safeGet(CONFIG.storageKey);
+    return id ? CONFIG.prizes.find((prize) => prize.id === id) || null : null;
+  }
+
+  function savePrize(prize) {
+    safeSet(CONFIG.storageKey, prize.id);
+  }
+
+  function renderPrize(prize) {
+    const card = document.getElementById("prize-reveal");
+    elements.prizeIcon.textContent = prize.icon;
+    elements.prizeName.textContent = prize.name;
+    elements.prizeNote.textContent = prize.note;
+    card.style.transition = "";
+    card.style.opacity = "";
+    card.style.transform = "";
+    elements.giftWrap.classList.remove("is-shaking", "is-open");
+    void elements.giftWrap.offsetWidth;
+    elements.giftWrap.classList.add("is-open");
+    window.setTimeout(() => {
+      card.style.transition = "none";
+      card.style.opacity = "1";
+      card.style.transform = "translate(-50%, -132px) rotate(-1deg) scale(1)";
+    }, 1500);
+  }
+
+  function createConfetti() {
+    const colors = ["#f2c64f", "#e35f49", "#a9e7cf", "#f5ecd7"];
+    elements.confetti.innerHTML = "";
+    for (let index = 0; index < 32; index += 1) {
+      const piece = document.createElement("i");
+      piece.className = "confetti-ribbon";
+      piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+      piece.style.left = `${46 + Math.random() * 8}%`;
+      piece.style.top = `${22 + Math.random() * 18}%`;
+      piece.style.transform = `translate(0, 0) rotate(${Math.random() * 180}deg)`;
+      piece.style.opacity = "1";
+      piece.style.transition = `transform ${0.9 + Math.random() * 0.9}s cubic-bezier(.15,.78,.3,1) ${Math.random() * 0.2}s, opacity .55s ease ${1.15 + Math.random() * 0.55}s`;
+      elements.confetti.appendChild(piece);
+      requestAnimationFrame(() => {
+        const x = (Math.random() - 0.5) * 460;
+        const y = 150 + Math.random() * 250;
+        piece.style.transform = `translate(${x}px, ${y}px) rotate(${Math.random() * 680}deg)`;
+        piece.style.opacity = "0";
+      });
+    }
+  }
+
+  function revealPrize(prize, { animateShake = true } = {}) {
+    if (isAnimating) return;
+    isAnimating = true;
+    elements.drawButton.disabled = true;
+    elements.drawLabel.textContent = animateShake ? "正在拆礼物…" : "正在打开…";
+    elements.luckyNote.textContent = "礼物盒正在打开";
+    elements.giftWrap.classList.remove("is-open");
+
+    if (animateShake) {
+      elements.giftWrap.classList.add("is-shaking");
+      window.setTimeout(() => {
+        elements.giftWrap.classList.remove("is-shaking");
+        renderPrize(prize);
+        createConfetti();
+        window.setTimeout(() => {
+          elements.drawButton.disabled = false;
+          elements.drawLabel.textContent = "再看一眼我的礼物";
+          elements.luckyNote.textContent = "截图即可领取 · 每人固定一个抽奖结果";
+          isAnimating = false;
+        }, 900);
+      }, 980);
+      return;
+    }
+
+    renderPrize(prize);
+    createConfetti();
+    window.setTimeout(() => {
+      elements.drawButton.disabled = false;
+      elements.drawLabel.textContent = "再看一眼我的礼物";
+      elements.luckyNote.textContent = "截图即可领取 · 每人固定一个抽奖结果";
+      isAnimating = false;
+    }, 900);
+  }
+
+  function handleDraw() {
+    if (isAnimating) return;
+    const stored = isPreview ? null : getStoredPrize();
+    const prize = stored || pickPrize();
+    if (!stored) savePrize(prize);
+    revealPrize(prize, { animateShake: true });
+  }
+
+  function openBiliPlayer() {
+    const playerUrl = "https://player.bilibili.com/player.html?bvid=BV146CYBjEf4&page=1&high_quality=1&danmaku=0&autoplay=1&t=40";
+    elements.biliPlayer.hidden = false;
+    if (!elements.biliFrame.getAttribute("src")) {
+      elements.biliFrame.src = playerUrl;
+    }
+    elements.musicButton.classList.add("is-playing");
+    elements.musicButton.setAttribute("aria-pressed", "true");
+    elements.musicButton.setAttribute("aria-label", "关闭 B 站音乐播放器");
+    showToast("BGM 已打开 · 从 00:40 开始", "music");
+  }
+
+  function closeBiliPlayer() {
+    elements.biliPlayer.hidden = true;
+    elements.biliFrame.src = "";
+    elements.musicButton.classList.remove("is-playing");
+    elements.musicButton.setAttribute("aria-pressed", "false");
+    elements.musicButton.setAttribute("aria-label", "开启背景音乐");
+  }
+
+  function setupShare() {
+    const share = async () => {
+      const data = {
+        title: "我的圣诞礼物盒",
+        text: "圣诞快乐！来拆一份随机圣诞礼物，看看你今天是什么好运。",
+        url: window.location.href.split("?")[0]
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(data);
+          return;
+        } catch {
+          // Fall through to copying when the share sheet is dismissed.
+        }
+      }
+
+      const content = `${data.text}\n${data.url}`;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(content);
+          showToast("邀请语和网址已复制");
+          return;
+        } catch {
+          // Show the URL when clipboard access is blocked.
+        }
+      }
+      showToast(`分享网址：${data.url}`);
+    };
+
+    elements.shareButton.addEventListener("click", share);
+    elements.footerShare.addEventListener("click", share);
+  }
+
+  function createSnow() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const field = document.getElementById("snowfield");
+    const count = window.innerWidth < 600 ? 20 : 34;
+    const fragment = document.createDocumentFragment();
+    for (let index = 0; index < count; index += 1) {
+      const flake = document.createElement("i");
+      flake.className = "snowflake";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.setProperty("--size", `${1 + Math.random() * 2.7}px`);
+      flake.style.setProperty("--alpha", `${0.16 + Math.random() * 0.5}`);
+      flake.style.setProperty("--duration", `${10 + Math.random() * 18}s`);
+      flake.style.setProperty("--delay", `${-Math.random() * 24}s`);
+      flake.style.setProperty("--sway", `${-50 + Math.random() * 100}px`);
+      fragment.appendChild(flake);
+    }
+    field.appendChild(fragment);
+  }
+
+  elements.drawButton.addEventListener("click", handleDraw);
+  elements.musicButton.addEventListener("click", () => {
+    if (elements.biliPlayer.hidden) {
+      openBiliPlayer();
+    } else {
+      closeBiliPlayer();
+    }
+  });
+  elements.closeBili.addEventListener("click", closeBiliPlayer);
+  elements.toggleBiliVideo.addEventListener("click", () => {
+    const isAudioMode = elements.biliPlayer.classList.toggle("is-audio-mode");
+    elements.toggleBiliVideo.textContent = isAudioMode ? "展开视频" : "收起视频";
+  });
+  window.addEventListener("pointerdown", () => {
+    if (hasShownMusicHint) return;
+    hasShownMusicHint = true;
+    elements.musicNote.classList.add("is-visible");
+    window.setTimeout(() => elements.musicNote.classList.remove("is-visible"), 3800);
+  }, { once: true });
+
+  const existingPrize = getStoredPrize();
+  if (existingPrize && !isPreview) {
+    elements.drawLabel.textContent = "看看我的圣诞礼物";
+    elements.luckyNote.textContent = "你已经拆过礼物，结果是固定的";
+  }
+
+  setupShare();
+  createSnow();
+  updateCountdown();
+  window.setInterval(updateCountdown, 1000);
+
+  if (autoAnimate) {
+    window.setTimeout(handleDraw, 650);
+  }
+
+})();
+
+</script>
+</body>
+</html>
+
